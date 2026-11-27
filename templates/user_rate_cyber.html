@@ -1,0 +1,233 @@
+ {% include 'user_header.html' %}
+<body>
+
+
+    <style>
+        .star {
+            font-size: 24px;
+            color: #ddd;
+        }
+
+        .star.filled {
+            color: #FFD700; /* Gold color for filled stars */
+        }
+
+        .table {
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .thead-dark th {
+            background-color: #343a40;
+            color: white;
+        }
+    </style>
+
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        center {
+            width: 80%;
+            margin: 30px auto;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #c0392b;
+            color: white;
+            text-transform: uppercase;
+        }
+
+        td {
+            background-color: #ffffff;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+            background-color: #f9f9f9;
+        }
+
+        input[type="text"]:focus {
+            border-color: #c0392b;
+            outline: none;
+        }
+
+        input[type="submit"], button {
+            background-color: #c0392b;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+
+        input[type="submit"]:hover, button:hover {
+            background-color: #e74c3c;
+        }
+
+        .btn {
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 14px;
+            color: white;
+            margin-right: 5px;
+        }
+
+        .btn-danger {
+            background-color: #e74c3c;
+        }
+
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+
+        .btn-success {
+            background-color: #2ecc71;
+        }
+
+        .btn-success:hover {
+            background-color: #27ae60;
+        }
+
+        .star-rating {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: center;
+        }
+        .star-rating input {
+            display: none;
+        }
+        .star-rating label {
+            font-size: 2rem;
+            color: lightgray;
+            cursor: pointer;
+            margin: 0 5px;
+        }
+        .star-rating input:checked ~ label,
+        .star-rating input:hover ~ label,
+        .star-rating label:hover ~ label {
+            color: gold;
+        }
+
+        .review-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        textarea {
+            width: 80%;
+            height: 100px;
+            margin-top: 10px;
+            font-size: 1rem;
+            padding: 10px;
+            resize: none;
+        }
+
+        @media (max-width: 768px) {
+            table th, table td {
+                font-size: 14px;
+            }
+
+            input[type="text"], input[type="submit"], button {
+                font-size: 14px;
+            }
+        }
+    </style>
+
+    <center>
+        <form method="post">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+            <div class="star-rating">
+                <input type="radio" id="star5" name="rating" value="5"><label for="star5">&#9733;</label>
+                <input type="radio" id="star4" name="rating" value="4"><label for="star4">&#9733;</label>
+                <input type="radio" id="star3" name="rating" value="3"><label for="star3">&#9733;</label>
+                <input type="radio" id="star2" name="rating" value="2"><label for="star2">&#9733;</label>
+                <input type="radio" id="star1" name="rating" value="1"><label for="star1">&#9733;</label>
+            </div>
+
+            <div class="review-container">
+                <textarea id="review" name="review" placeholder="Write your review here..."></textarea>
+                <br>
+                <button type="submit" name="sub">Submit</button>
+            </div>
+        </form>
+    </center>
+
+    <script>
+        document.querySelector('form').addEventListener('submit', function(event) {
+            const rating = document.querySelector('input[name="rating"]:checked');
+            const review = document.getElementById('review').value;
+
+            if (!rating) {
+                alert('Please select a rating.');
+                event.preventDefault();
+                return;
+            }
+
+            if (!review.trim()) {
+                alert('Please write a review.');
+                event.preventDefault();
+                return;
+            }
+        });
+    </script>
+
+<center>
+    <h1 style="color: #c0392b;">View Rating</h1>
+
+    <table>
+        <tr>
+            <th>Rate</th>
+            <th>Review</th>
+            <th>Date</th>
+        </tr>
+
+        {% for i in data['view'] %}
+        <tr>
+            <td>
+                {% for star in range(5) %}
+                    {% if star < i['rate']|int %}
+                        &#9733;
+                    {% else %}
+                        &#9734;
+                    {% endif %}
+                {% endfor %}
+            </td>
+
+            <td>{{ i['review'] }}</td>
+            <td>{{ i['date'] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</center>
+
+
+</body>
+
+{% include 'footer.html' %}

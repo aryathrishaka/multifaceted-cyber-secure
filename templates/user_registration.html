@@ -1,0 +1,53 @@
+{% include 'public_header.html' %}
+<br>
+<br>
+<br><br>
+<div style="display: flex; justify-content: center; align-items: center; height: 100vh; background: #000000;">
+    <form method="post" style="background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); width: 100%; max-width: 400px;">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <h2 style="text-align: center; color: #333; margin-bottom: 20px; font-family: Arial, sans-serif;">User Registration</h2>
+
+        <div style="margin-bottom: 15px;">
+            <label for="fname" style="display: block; color: #000000; font-weight: bold; margin-bottom: 5px;">First Name</label>
+            <input type="text" id="fname" name="fname" required class="form-control" style="width: 100%; padding: 10px; border: 1px solid #000000; border-radius: 5px;" pattern="[A-Za-z]+" title="First name should contain only letters.">
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label for="lname" style="display: block; color: #000000; font-weight: bold; margin-bottom: 5px;">Last Name</label>
+            <input type="text" id="lname" name="lname" required class="form-control" style="width: 100%; padding: 10px; border: 1px solid #000000; border-radius: 5px;" pattern="[A-Za-z]+" title="Last name should contain only letters.">
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label for="place" style="display:  block; color: #000000; font-weight: bold; margin-bottom: 5px;">Place</label>
+            <input type="text" id="place" name="place" required class="form-control" style="width: 100%; padding: 10px; border: 1px solid #000000; border-radius: 5px;" pattern="[A-Za-z\s]+" title="Place should contain only letters and spaces.">
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label for="phone" style="display: block;color: #000000; font-weight: bold; margin-bottom: 5px;">Phone</label>
+            <input type="text" id="phone" name="phone" required class="form-control" style="width: 100%; padding: 10px; border: 1px solid #000000; border-radius: 5px;" pattern="\d{10}" title="Phone number should be 10 digits.">
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label for="email" style="display: block;color: #000000; font-weight: bold; margin-bottom: 5px;">Email</label>
+            <input type="email" id="email" name="email" required class="form-control" style="width: 100%; padding: 10px; border: 1px solid #000000; border-radius: 5px;">
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label for="uname" style="display: block;color: #000000; font-weight: bold; margin-bottom: 5px;">User Name</label>
+            <input type="text" id="uname" name="uname" required class="form-control" style="width: 100%; padding: 10px; border: 1px solid #000000; border-radius: 5px;" pattern="[A-Za-z0-9_]+" title="Username can contain letters, numbers, and underscores.">
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label for="password" style="display: block;color: #000000; font-weight: bold; margin-bottom: 5px;">Password</label>
+            <input type="password" id="password" name="password" required class="form-control" style="width: 100%; padding: 10px; border: 1px solid #000000; border-radius: 5px;" minlength="8" title="Password must be at least 8 characters long.">
+        </div>
+
+        <div style="text-align: center;">
+            <button type="submit" name="submit" style="background: #4CAF50; color: 000000; padding: 10px 20px; border: none; border-radius: 5px; font-size: 16px; cursor: pointer;">Register</button>
+        </div>
+    </form>
+</div>
+<br>
+<br>
+<br><br>
+{% include 'footer.html' %}

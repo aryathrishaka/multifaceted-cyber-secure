@@ -1,0 +1,22 @@
+{%include 'public_header.html'%}
+<br><br>
+<br>
+<br>
+<center>
+    {% if invalid %}<p>The verification code was invalid or expired.</p>{% endif %}
+<form method="post" style="max-width: 400px; margin: auto; background: #f7f7f7; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <h1 style="text-align: center; color: #333;">Verify OTP</h1>
+        <div style="margin-bottom: 15px;">
+            <label for="otp" style="display: block; font-weight: bold; margin-bottom: 5px;">OTP</label>
+            <input type="text" id="otp" name="otp" required="" class="form-control" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+        </div>
+        <div style="text-align: center;">
+            <input type="submit" name="submit" value="Verify" style="background: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px;">
+        </div>
+    </form>
+</center>
+<br>
+<br>
+<br>
+{%include 'footer.html'%}

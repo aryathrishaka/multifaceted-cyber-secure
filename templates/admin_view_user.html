@@ -1,0 +1,103 @@
+{%include'admin_header.html'%}
+
+<br>
+<br>
+<br>
+
+<style>
+
+    /* Table Styling */
+table {
+    width: 90%;
+    border-collapse: collapse;
+    margin: 20px auto;
+    background: #1a1a1a; /* Slightly lighter than black for contrast */
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+}
+
+table th, table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #333;
+    color: #f0f0f0;
+}
+
+table th {
+    background-color: #333; /* Darker header */
+    color: #058344e3; /* Accent color for header text */
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+table tr:nth-child(even) {
+    background-color: #222; /* Subtle alternating row color */
+}
+
+table tr:hover {
+    background-color: #444; /* Highlight row on hover */
+}
+
+table a {
+    color: #16a716c5;/* Accent color */
+    text-decoration: none;
+    padding: 5px 10px;
+    border: 1px solid #16a716c5;;
+    border-radius: 4px;
+    transition: all 0.3s ease-in-out;
+}
+
+table a:hover {
+    background-color: #16a716c5;;
+    color: #000; /* Invert colors on hover */
+}
+
+/* Table Head Alignment */
+th:first-child, td:first-child {
+    text-align: left;
+}
+
+</style>
+
+<center>
+
+    <h1>View Users</h1>
+
+        <table>
+            <tr>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Place</th>
+                <th>Phone</th>
+                <th>Email</th>
+
+            </tr>
+
+            {% for i in data['view'] %}
+            <tr>
+                <td>{{i['fname']}}</td>
+                <td>{{i['lname']}}</td>
+                <td>{{i['place']}}</td>
+                <td>{{i['phone']}}</td>
+                <td>{{i['email']}}</td>
+
+                <td><a href="admin_view_image?uid={{i['user_id']}}">View Image</a></td>
+
+                <td><a href="admin_view_email?uid={{i['user_id']}}">View Email</a></td>
+                <td><a href="admin_view_site?uid={{i['user_id']}}">View Site</a></td>
+
+
+            </tr>
+            {%endfor%}
+
+        </table>
+
+</center>
+
+<br>
+<br>
+<br>
+<br>
+{%include'footer.html'%}

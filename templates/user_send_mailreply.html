@@ -1,0 +1,90 @@
+{%include'user_header.html'%}
+
+<style>
+
+    /* Table Styling */
+table {
+    width: 90%;
+    border-collapse: collapse;
+    margin: 20px auto;
+    background: #1a1a1a; /* Slightly lighter than black for contrast */
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+}
+
+table th, table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #333;
+    color: #f0f0f0;
+}
+
+table th {
+    background-color: #333; /* Darker header */
+    color: #058344e3; /* Accent color for header text */
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+table tr:nth-child(even) {
+    background-color: #222; /* Subtle alternating row color */
+}
+
+table tr:hover {
+    background-color: #444; /* Highlight row on hover */
+}
+
+table a {
+    color: #16a716c5;/* Accent color */
+    text-decoration: none;
+    padding: 5px 10px;
+    border: 1px solid #16a716c5;;
+    border-radius: 4px;
+    transition: all 0.3s ease-in-out;
+}
+
+table a:hover {
+    background-color: #16a716c5;;
+    color: #000; /* Invert colors on hover */
+}
+
+/* Table Head Alignment */
+th:first-child, td:first-child {
+    text-align: left;
+}
+
+</style>
+
+
+<center>
+
+    <form action="" method="post">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+    <h1>Send Reply</h1>
+
+        <table>
+
+        <tr>
+            <th>Reply</th>
+            <td>
+                <textarea name="reply" required="" class="form-control" id="">
+
+                </textarea>
+            </td>
+
+        </tr>
+<tr>
+    <td colspan="2" align="center"><input type="submit" name="sub"></td>
+</tr>
+
+        </table>
+
+    </form>
+
+
+</center>
+
+
+{%include'footer.html'%}
